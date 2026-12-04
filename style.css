@@ -1,0 +1,680 @@
+
+/* =========================
+   1. GLOBAL STYLES
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #faf9ff;
+    color: #292044;
+    display: flex;
+    min-height: 100vh;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* =========================
+   2. SIDEBAR
+========================= */
+
+.sidebar {
+    width: 250px;
+    min-height: 100vh;
+    background: #ffffff;
+    padding: 30px 20px;
+    position: fixed;
+    left: 0;
+    top: 0;
+    display: flex;
+    flex-direction: column;
+    border-right: 1px solid #eee9fa;
+    z-index: 10;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 55px;
+}
+
+.logo-icon {
+    color: #8b5cf6;
+    font-size: 32px;
+}
+
+.logo h2 {
+    font-size: 18px;
+    letter-spacing: -0.5px;
+}
+
+.logo h2 span {
+    color: #8b5cf6;
+}
+
+.nav-heading {
+    color: #a39bb8;
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+}
+
+.nav-link {
+    display: block;
+    padding: 14px 15px;
+    margin-bottom: 10px;
+    color: #777087;
+    border-radius: 10px;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    background: #f0eaff;
+    color: #7c3aed;
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+    padding: 18px;
+    background: #f5f0ff;
+    border-radius: 12px;
+}
+
+.sidebar-bottom p {
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+.sidebar-bottom span {
+    color: #8b5cf6;
+    font-size: 11px;
+}
+
+/* =========================
+   3. MAIN CONTENT
+========================= */
+
+.main-content {
+    margin-left: 250px;
+    width: calc(100% - 250px);
+    padding: 0 35px;
+}
+
+.topbar {
+    height: 85px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #eee9fa;
+}
+
+.breadcrumb {
+    color: #8d849f;
+    font-size: 13px;
+}
+
+.profile {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    font-size: 13px;
+}
+
+.notification {
+    color: #8b5cf6;
+    font-size: 22px;
+}
+
+.avatar {
+    width: 35px;
+    height: 35px;
+    background: #8b5cf6;
+    color: white;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-weight: bold;
+}
+
+/* =========================
+   4. DASHBOARD HERO
+========================= */
+
+.dashboard {
+    margin-top: 35px;
+    min-height: 290px;
+    padding: 45px;
+    border-radius: 20px;
+    background: linear-gradient(120deg, #f0eaff, #e2d5ff);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+    overflow: hidden;
+}
+
+.eyebrow {
+    color: #8b5cf6;
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+    font-weight: bold;
+}
+
+.welcome h1 {
+    font-size: clamp(28px, 4vw, 42px);
+    line-height: 1.2;
+    margin-bottom: 17px;
+    color: #30204e;
+}
+
+.welcome h1 span {
+    color: #8b5cf6;
+}
+
+.welcome > p:not(.eyebrow) {
+    color: #706783;
+    font-size: 14px;
+    line-height: 1.8;
+    max-width: 470px;
+    margin-bottom: 25px;
+}
+
+.primary-btn {
+    display: inline-block;
+    background: #8b5cf6;
+    color: white;
+    padding: 14px 22px;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: bold;
+    box-shadow: 0 8px 20px #8b5cf640;
+    transition: 0.3s;
+}
+
+.primary-btn:hover {
+    background: #713be0;
+    transform: translateY(-3px);
+}
+
+/* =========================
+   5. RADAR DECORATION
+========================= */
+
+.hero-decoration {
+    text-align: center;
+    flex-shrink: 0;
+}
+
+.radar-circle {
+    width: 180px;
+    height: 180px;
+    border: 2px solid #a78bfa;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    position: relative;
+    background: radial-gradient(
+        circle,
+        #8b5cf622,
+        transparent 70%
+    );
+    box-shadow: 0 0 40px #8b5cf622;
+}
+
+.radar-circle::before {
+    content: "";
+    position: absolute;
+    width: 130px;
+    height: 130px;
+    border: 1px solid #a78bfa;
+    border-radius: 50%;
+}
+
+.radar-circle::after {
+    content: "";
+    position: absolute;
+    width: 75px;
+    height: 75px;
+    border: 1px solid #a78bfa;
+    border-radius: 50%;
+}
+
+.radar-circle span {
+    color: #8b5cf6;
+    font-size: 40px;
+    z-index: 1;
+}
+
+.hero-decoration p {
+    color: #7955b7;
+    font-size: 9px;
+    letter-spacing: 1px;
+    margin-top: 18px;
+}
+
+/* =========================
+   6. STATISTICS
+========================= */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin: 30px 0 45px;
+}
+
+.stat-card {
+    background: #ffffff;
+    border: 1px solid #eee9fa;
+    padding: 22px;
+    border-radius: 14px;
+    transition: 0.3s;
+    box-shadow: 0 4px 15px #39206b08;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+    border-color: #b99bff;
+}
+
+.stat-card span {
+    color: #827991;
+    font-size: 12px;
+}
+
+.stat-card h2 {
+    font-size: 30px;
+    margin: 15px 0 8px;
+    color: #8b5cf6;
+}
+
+.stat-card p {
+    color: #aaa2b7;
+    font-size: 11px;
+}
+
+/* =========================
+   7. SECTION HEADINGS
+========================= */
+
+.categories,
+.opportunities,
+.deadlines,
+.saved {
+    margin-bottom: 50px;
+}
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 22px;
+}
+
+.section-heading h2,
+.deadlines h2,
+.saved h2 {
+    font-size: 23px;
+    margin-top: 5px;
+    color: #30204e;
+    letter-spacing: -0.7px;
+}
+
+.section-heading > a {
+    color: #8b5cf6;
+    font-size: 13px;
+}
+
+/* =========================
+   8. CATEGORY CARDS
+========================= */
+
+.category-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+}
+
+.category-card {
+    background: #ffffff;
+    border: 1px solid #eee9fa;
+    border-radius: 14px;
+    padding: 24px 18px;
+    transition: 0.3s;
+    box-shadow: 0 4px 15px #39206b08;
+}
+
+.category-card:hover {
+    background: #f8f4ff;
+    border-color: #b99bff;
+    transform: translateY(-5px);
+}
+
+.category-card span {
+    font-size: 27px;
+    display: block;
+    margin-bottom: 17px;
+}
+
+.category-card h3 {
+    font-size: 14px;
+    margin-bottom: 9px;
+    color: #30204e;
+}
+
+.category-card p {
+    color: #91899f;
+    font-size: 11px;
+}
+
+/* =========================
+   9. OPPORTUNITY CARDS
+========================= */
+
+.opportunity-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.opportunity-card {
+    background: #ffffff;
+    border: 1px solid #eee9fa;
+    border-radius: 15px;
+    padding: 23px;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+    transition: 0.35s;
+    box-shadow: 0 4px 15px #39206b08;
+}
+
+.opportunity-card:hover {
+    border-color: #b99bff;
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px #39206b12;
+}
+
+.opportunity-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: linear-gradient(
+        90deg,
+        #8b5cf6,
+        #c4b5fd,
+        transparent
+    );
+    opacity: 0;
+    transition: 0.3s;
+}
+
+.opportunity-card:hover::before {
+    opacity: 1;
+}
+
+.tag {
+    display: inline-block;
+    width: fit-content;
+    padding: 7px 11px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: bold;
+    margin-bottom: 19px;
+}
+
+.scholarship {
+    background: #f0eaff;
+    color: #7c3aed;
+}
+
+.internship {
+    background: #e7f8ef;
+    color: #16834c;
+}
+
+.competition {
+    background: #fff4dc;
+    color: #a56b0a;
+}
+
+.opportunity-card h3 {
+    font-size: 16px;
+    line-height: 1.5;
+    margin-bottom: 12px;
+    color: #30204e;
+}
+
+.opportunity-card > p {
+    color: #898198;
+    font-size: 12px;
+    line-height: 1.8;
+    margin-bottom: 22px;
+}
+
+.card-info {
+    border-top: 1px solid #f0ebf8;
+    padding-top: 17px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: auto;
+}
+
+.card-info span {
+    color: #827991;
+    font-size: 11px;
+}
+
+.card-link {
+    display: block;
+    color: #8b5cf6;
+    font-size: 12px;
+    font-weight: bold;
+    margin-top: 20px;
+}
+
+.card-link:hover {
+    color: #5521b5;
+}
+
+/* =========================
+   10. DEADLINES
+========================= */
+
+.deadlines > p:not(.eyebrow) {
+    color: #91899f;
+    font-size: 13px;
+    margin-top: 10px;
+}
+
+.deadline-placeholder {
+    background: #ffffff;
+    border: 1px dashed #c9b5f7;
+    border-radius: 14px;
+    text-align: center;
+    padding: 40px 20px;
+    margin-top: 22px;
+}
+
+.deadline-placeholder span {
+    font-size: 35px;
+    color: #8b5cf6;
+}
+
+.deadline-placeholder h3 {
+    font-size: 16px;
+    margin: 15px 0 9px;
+    color: #30204e;
+}
+
+.deadline-placeholder p {
+    color: #91899f;
+    font-size: 12px;
+}
+
+/* =========================
+   11. SAVED OPPORTUNITIES
+========================= */
+
+.saved {
+    background: #ffffff;
+    border: 1px solid #eee9fa;
+    padding: 30px;
+    border-radius: 14px;
+    box-shadow: 0 4px 15px #39206b08;
+}
+
+.saved p {
+    color: #91899f;
+    font-size: 13px;
+    margin-top: 12px;
+}
+
+/* =========================
+   12. FOOTER
+========================= */
+
+footer {
+    border-top: 1px solid #eee9fa;
+    padding: 25px 0;
+    text-align: center;
+    color: #91899f;
+    font-size: 11px;
+}
+
+/* =========================
+   13. RESPONSIVE DESIGN
+========================= */
+
+@media (max-width: 1000px) {
+    .stats,
+    .category-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .opportunity-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 900px) {
+    .sidebar {
+        width: 210px;
+    }
+
+    .main-content {
+        margin-left: 210px;
+        width: calc(100% - 210px);
+        padding: 0 22px;
+    }
+
+    .dashboard {
+        padding: 30px;
+    }
+
+    .radar-circle {
+        width: 130px;
+        height: 130px;
+    }
+
+    .radar-circle::before {
+        width: 95px;
+        height: 95px;
+    }
+
+    .radar-circle::after {
+        width: 55px;
+        height: 55px;
+    }
+}
+
+@media (max-width: 650px) {
+    .sidebar {
+        display: none;
+    }
+
+    .main-content {
+        margin-left: 0;
+        width: 100%;
+        padding: 0 18px;
+    }
+
+    .dashboard {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 25px 20px;
+    }
+
+    .hero-decoration {
+        align-self: center;
+    }
+
+    .stats,
+    .category-grid,
+    .opportunity-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .section-heading h2,
+    .deadlines h2,
+    .saved h2 {
+        font-size: 19px;
+    }
+
+    .welcome h1 {
+        font-size: 29px;
+    }
+
+    .topbar {
+        height: 70px;
+    }
+}
+
+@media (max-width: 450px) {
+    .main-content {
+        padding: 0 13px;
+    }
+
+    .profile {
+        gap: 8px;
+    }
+
+    .profile > span:last-child {
+        display: none;
+    }
+
+    .welcome h1 {
+        font-size: 26px;
+    }
+
+    .stat-card,
+    .category-card,
+    .opportunity-card {
+        padding: 20px;
+    }
+
+    .saved {
+        padding: 22px;
+    }
+}
